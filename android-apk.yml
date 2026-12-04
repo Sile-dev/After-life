@@ -1,0 +1,41 @@
+name: Build AFTERLIFE Android test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Verify project files
+        run: |
+          test -f project.godot
+          test -f main.tscn
+          test -f export_presets.cfg
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/AFTERLIFE-debug.apk
+          test -s build/AFTERLIFE-debug.apk
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AFTERLIFE-Android-test-APK
+          path: build/AFTERLIFE-debug.apk
+          if-no-files-found: error
+          retention-days: 14
