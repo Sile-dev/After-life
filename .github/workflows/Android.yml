@@ -1,1 +1,32 @@
+name: Build AFTERLIFE Android APK
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    container:
+      image: barichello/godot-ci:4.3.0
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          test -f project.godot
+          test -f export_presets.cfg
+
+      - name: Build APK
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-release "Android" build/AFTERLIFE.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AFTERLIFE-TEST-APK
+          path: build/AFTERLIFE.apk
