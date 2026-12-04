@@ -1,0 +1,43 @@
+name: AFTERLIFE Android APK Builder
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+jobs:
+build:
+name: Build AFTERLIFE APK
+runs-on: ubuntu-latest
+
+container:
+  image: barichello/godot-ci:4.3.0
+
+steps:
+  - name: Download project
+    uses: actions/checkout@v4
+
+  - name: Check project
+    run: |
+      if [ ! -f project.godot ]; then
+        echo "ERROR: project.godot not found"
+        exit 1
+      fi
+
+  - name: Import project
+    run: |
+      godot --headless --editor --path . --import
+
+  - name: Build Android APK
+    run: |
+      mkdir -p build
+      godot --headless --path . --export-debug "Android" build/AFTERLIFE.apk
+
+  - name: Upload APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: AFTERLIFE-TEST-APK
+      path: build/AFTERLIFE.apk
+      if-no-files-found: error
+      retention-days: 14
