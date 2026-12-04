@@ -1,0 +1,12 @@
+{
+  "name": "AFTERLIFE by SILE-DEV",
+  "short_name": "AFTERLIFE",
+  "description": "An offline open-world story game by SILE-DEV.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
